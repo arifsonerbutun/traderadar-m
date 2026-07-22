@@ -1,0 +1,13 @@
+TRADERADAR TELEFONA KURULUM
+
+1) Bu klasörü bir HTTPS web alanına yükleyin (GitHub Pages, Netlify veya benzeri).
+2) Android telefonda bağlantıyı Google Chrome ile açın.
+3) Sağ üstteki üç noktaya dokunun.
+4) "Ana ekrana ekle" veya "Uygulamayı yükle" seçeneğini seçin.
+5) TradeRadar artık uygulama gibi açılır.
+
+NOTLAR
+- Binance verileri internet üzerinden canlı alınır.
+- Uygulama emir açmaz; sadece analiz ve bildirim üretir.
+- Sinyaller yatırım tavsiyesi değildir.
+- Tarama sırasında uygulamayı açık tutun.

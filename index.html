@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>TradeRadar</title>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">TradeRadar</div>
+      <div class="sub">Binance USDT Sinyal Tarayıcı</div>
+    </div>
+    <button id="installBtn" class="ghost hidden">Yükle</button>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="field">
+        <label>Minimum puan</label>
+        <input id="minScore" type="range" min="50" max="95" value="80" />
+        <span id="minScoreLabel">80</span>
+      </div>
+      <div class="field inline">
+        <label><input id="longToggle" type="checkbox" checked /> LONG</label>
+        <label><input id="shortToggle" type="checkbox" checked /> SHORT</label>
+      </div>
+      <div class="field">
+        <label>Tarama kapsamı</label>
+        <select id="scanCount">
+          <option value="20">En yüksek hacimli 20 coin</option>
+          <option value="40" selected>En yüksek hacimli 40 coin</option>
+          <option value="80">En yüksek hacimli 80 coin</option>
+        </select>
+      </div>
+      <button id="scanBtn" class="primary">Taramayı Başlat</button>
+      <button id="notifyBtn" class="ghost">Bildirim İzni</button>
+      <p id="status" class="status">Hazır</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span id="scanned">0</span><small>Tarandı</small></div>
+      <div class="stat"><span id="longCount">0</span><small>Long</small></div>
+      <div class="stat"><span id="shortCount">0</span><small>Short</small></div>
+    </section>
+
+    <section>
+      <div class="sectionTitle">Sinyaller</div>
+      <div id="signals" class="signals"></div>
+      <div id="emptyState" class="empty">Henüz sinyal yok.</div>
+    </section>
+  </main>
+
+  <template id="signalTemplate">
+    <article class="signal-card">
+      <div class="signal-head">
+        <div>
+          <div class="symbol"></div>
+          <div class="time"></div>
+        </div>
+        <div class="score"></div>
+      </div>
+      <div class="direction"></div>
+      <div class="grid">
+        <div><small>Giriş</small><strong class="entry"></strong></div>
+        <div><small>Stop</small><strong class="stop"></strong></div>
+        <div><small>TP1</small><strong class="tp1"></strong></div>
+        <div><small>TP2</small><strong class="tp2"></strong></div>
+      </div>
+      <div class="reasons"></div>
+      <a class="chartLink" target="_blank" rel="noopener">Binance grafiğini aç</a>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
