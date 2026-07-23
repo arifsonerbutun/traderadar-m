@@ -1,9 +1,10 @@
-# TradeRadar
+# TradeRadar v2.1
 
-Binance USDT paritelerini 4 saat, 1 saat ve 15 dakika zaman dilimlerinde tarayan, manuel işlem için LONG/SHORT sinyali üreten kurulabilir web uygulaması.
+Binance public market-data API kullanarak en yüksek hacimli USDT paritelerini 4 saat, 1 saat ve 15 dakika zaman dilimlerinde tarayan PWA.
 
-## GitHub Pages
+- API anahtarı gerekmez.
+- Otomatik emir açmaz.
+- Bildirimler uygulama açıkken veya tarama çalışırken üretilir.
+- WhatsApp düğmesi sinyali paylaşım ekranına aktarır; WhatsApp'a kendiliğinden mesaj göndermez.
 
-Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save.
-
-> Uygulama otomatik emir açmaz. Sinyaller yatırım tavsiyesi değildir.
+GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root)

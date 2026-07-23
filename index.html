@@ -3,79 +3,111 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f14" />
+  <meta name="theme-color" content="#080c12" />
+  <meta name="description" content="Binance USDT pariteleri için manuel işlem sinyal tarayıcısı" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="stiller.css" />
   <title>TradeRadar</title>
 </head>
 <body>
   <header class="topbar">
     <div>
-      <div class="brand">TradeRadar</div>
-      <div class="sub">Binance USDT Sinyal Tarayıcı</div>
+      <h1>TradeRadar</h1>
+      <p>Binance USDT Sinyal Tarayıcı</p>
     </div>
-    <button id="installBtn" class="ghost hidden">Yükle</button>
+    <span id="connectionBadge" class="badge">Hazır</span>
   </header>
 
-  <main>
+  <main class="container">
     <section class="panel controls">
-      <div class="field">
-        <label>Minimum puan</label>
-        <input id="minScore" type="range" min="50" max="95" value="80" />
-        <span id="minScoreLabel">80</span>
+      <label class="field-label" for="minScore">Minimum puan: <strong id="scoreValue">80</strong></label>
+      <input id="minScore" type="range" min="55" max="95" step="1" value="80" />
+
+      <div class="checks">
+        <label><input id="allowLong" type="checkbox" checked /> LONG</label>
+        <label><input id="allowShort" type="checkbox" checked /> SHORT</label>
       </div>
-      <div class="field inline">
-        <label><input id="longToggle" type="checkbox" checked /> LONG</label>
-        <label><input id="shortToggle" type="checkbox" checked /> SHORT</label>
+
+      <label class="field-label" for="scope">Tarama kapsamı</label>
+      <select id="scope">
+        <option value="20">En yüksek hacimli 20 coin</option>
+        <option value="40" selected>En yüksek hacimli 40 coin</option>
+        <option value="80">En yüksek hacimli 80 coin</option>
+      </select>
+
+      <label class="field-label" for="rrMin">Minimum risk/kazanç</label>
+      <select id="rrMin">
+        <option value="1.5">1:1.5</option>
+        <option value="2" selected>1:2</option>
+        <option value="2.5">1:2.5</option>
+        <option value="3">1:3</option>
+      </select>
+
+      <div class="button-row">
+        <button id="scanBtn" class="primary">Taramayı Başlat</button>
+        <button id="stopBtn" class="danger hidden">Durdur</button>
       </div>
-      <div class="field">
-        <label>Tarama kapsamı</label>
-        <select id="scanCount">
-          <option value="20">En yüksek hacimli 20 coin</option>
-          <option value="40" selected>En yüksek hacimli 40 coin</option>
-          <option value="80">En yüksek hacimli 80 coin</option>
-        </select>
+      <button id="notifyBtn" class="secondary">Bildirim İzni</button>
+
+      <label class="auto-row"><input id="autoScan" type="checkbox" /> Uygulama açıkken 15 dakikada bir otomatik tara</label>
+
+      <div class="progress-wrap hidden" id="progressWrap">
+        <div class="progress-line"><span id="progressText">Hazırlanıyor…</span><span id="progressPct">0%</span></div>
+        <progress id="progress" max="100" value="0"></progress>
       </div>
-      <button id="scanBtn" class="primary">Taramayı Başlat</button>
-      <button id="notifyBtn" class="ghost">Bildirim İzni</button>
       <p id="status" class="status">Hazır</p>
     </section>
 
     <section class="stats">
-      <div class="stat"><span id="scanned">0</span><small>Tarandı</small></div>
-      <div class="stat"><span id="longCount">0</span><small>Long</small></div>
-      <div class="stat"><span id="shortCount">0</span><small>Short</small></div>
+      <article><strong id="scanned">0</strong><span>Tarandı</span></article>
+      <article><strong id="longCount">0</strong><span>Long</span></article>
+      <article><strong id="shortCount">0</strong><span>Short</span></article>
     </section>
 
-    <section>
-      <div class="sectionTitle">Sinyaller</div>
-      <div id="signals" class="signals"></div>
-      <div id="emptyState" class="empty">Henüz sinyal yok.</div>
+    <section class="toolbar">
+      <h2>Sinyaller</h2>
+      <select id="sortBy" aria-label="Sıralama">
+        <option value="score">Puana göre</option>
+        <option value="newest">En yeni</option>
+        <option value="symbol">Coin adına göre</option>
+      </select>
+    </section>
+
+    <section id="signals" class="signals">
+      <div class="empty">Henüz sinyal yok.</div>
+    </section>
+
+    <section class="panel info">
+      <h3>Nasıl çalışır?</h3>
+      <p>4 saatlik ana trend, 1 saatlik doğrulama ve 15 dakikalık giriş tetikleyicisini birlikte değerlendirir. EMA, RSI, MACD, hacim, fiyat yapısı, FVG ve order block benzeri bölgeleri puanlar.</p>
+      <p class="warning">Sinyaller yatırım tavsiyesi değildir. İşlemleri manuel aç ve riskini kendin yönet.</p>
     </section>
   </main>
 
   <template id="signalTemplate">
     <article class="signal-card">
       <div class="signal-head">
-        <div>
-          <div class="symbol"></div>
-          <div class="time"></div>
-        </div>
-        <div class="score"></div>
+        <div><h3 class="symbol"></h3><span class="time"></span></div>
+        <div class="score-ring"><strong class="score"></strong><small>puan</small></div>
       </div>
       <div class="direction"></div>
-      <div class="grid">
-        <div><small>Giriş</small><strong class="entry"></strong></div>
-        <div><small>Stop</small><strong class="stop"></strong></div>
-        <div><small>TP1</small><strong class="tp1"></strong></div>
-        <div><small>TP2</small><strong class="tp2"></strong></div>
+      <div class="levels">
+        <div><span>Giriş</span><strong class="entry"></strong></div>
+        <div><span>Stop</span><strong class="stop"></strong></div>
+        <div><span>TP1</span><strong class="tp1"></strong></div>
+        <div><span>TP2</span><strong class="tp2"></strong></div>
       </div>
-      <div class="reasons"></div>
-      <a class="chartLink" target="_blank" rel="noopener">Binance grafiğini aç</a>
+      <div class="meta"><span class="rr"></span><span class="price"></span></div>
+      <ul class="reasons"></ul>
+      <div class="card-actions">
+        <a class="binance-link" target="_blank" rel="noopener">Binance Grafiği</a>
+        <button class="share-btn">WhatsApp'ta Paylaş</button>
+      </div>
     </article>
   </template>
 
-  <script src="app.js"></script>
+  <script src="uygulama.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+1) Bu paketteki .github klasörü, bot klasörü, requirements.txt ve signals.json dosyasını depo köküne yükleyin.
+2) GitHub > Ayarlar > Eylemler > Genel bölümünde Workflow permissions altında Read and write permissions seçin ve kaydedin.
+3) Eylemler sekmesini açın > TradeRadar Otomatik Tarama > Run workflow çalıştırın.
+4) Yeşil onaydan sonra signals.json otomatik güncellenir.
+5) Tarama bundan sonra yaklaşık 15 dakikada bir çalışır.
